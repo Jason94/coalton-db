@@ -3,8 +3,9 @@
   (:use
    #:coalton
    #:coalton-prelude
-   #:simple-io/io
-   #:simple-io/term
+   #:io/simple-io
+   #:io/monad-io
+   #:io/term
    #:coalton-db/util
    #:coalton-db/core
    #:coalton-db/queries
@@ -12,10 +13,12 @@
    #:coalton-db/api-fp
    #:coalton-db/sqlite
    #:coalton-library/experimental/do-control-core
-   #:coalton-library/experimental/do-control-loops
    )
+  (:import-from #:coalton-library/experimental/do-control-loops
+   #:do-loop-while
+   #:do-foreach)
   (:local-nicknames
-   (:u #:simple-io/unique)
+   (:u #:io/unique)
    (:s #:coalton-library/string)))
 (in-package :coalton-db/examples/io-fp)
 
@@ -99,9 +102,11 @@
                           (force-string e))))
          ((Ok tables)
           (write-line "Tables:")
-          (do-foreach-io (t tables)
+          (do-foreach (t tables)
             (write-line (force-string t)))))))
-      (wrap-io (disconnect-sqlite! cnxn)))))
+      (wrap-io
+        (disconnect-sqlite! cnxn)
+        Unit))))
 
 (cl:defun run-main ()
   (coalton (run! main)))

@@ -64,7 +64,7 @@
 
   (declare query-sql-rows!# ((DatabaseAdapter :d) (Queryable :q) => :d * :q -> List Row))
   (define (query-sql-rows!# cnxn qry)
-    (r:ok-or-error (query-sql-rows! cnxn qry)))
+    (r:ok-or-throw (query-sql-rows! cnxn qry)))
 
   (declare query-sql-row! ((DatabaseAdapter :d) (Queryable :q) => :d * :q -> DbResult Row))
   (define (query-sql-row! cnxn qry)
@@ -76,7 +76,7 @@
 
   (declare query-sql-row!# ((DatabaseAdapter :d) (Queryable :q) => :d * :q -> Row))
   (define (query-sql-row!# cnxn qry)
-    (r:ok-or-error (query-sql-row! cnxn qry)))
+    (r:ok-or-throw (query-sql-row! cnxn qry)))
 
   (declare execute-query! ((DatabaseAdapter :d) (Queryable :q) => :d * :q -> DbResult Unit))
   (define (execute-query! cnxn qry)
@@ -85,7 +85,7 @@
 
   (declare execute-query!# ((DatabaseAdapter :d) (Queryable :q) => :d * :q -> Void))
   (define (execute-query!# cnxn qry)
-    (r:ok-or-error (execute-query! cnxn qry))
+    (r:ok-or-throw (execute-query! cnxn qry))
     (values))
 
   (declare query-rows! ((DatabaseAdapter :d) (Queryable :q) (ParseSqlRow :p) =>
@@ -98,7 +98,7 @@
   (declare query-rows!# ((DatabaseAdapter :d) (Queryable :q) (ParseSqlRow :p) =>
                         :d * :q -> List :p))
   (define (query-rows!# cnxn qry)
-    (r:ok-or-error (query-rows! cnxn qry)))
+    (r:ok-or-throw (query-rows! cnxn qry)))
 
   (declare query-row! ((DatabaseAdapter :d) (Queryable :q) (ParseSqlRow :p) =>
                         :d * :q -> DbResult :p))
@@ -112,7 +112,7 @@
   (declare query-row!# ((DatabaseAdapter :d) (Queryable :q) (ParseSqlRow :p) =>
                         :d * :q -> :p))
   (define (query-row!# cnxn qry)
-    (r:ok-or-error (query-row! cnxn qry))))
+    (r:ok-or-throw (query-row! cnxn qry))))
 
 ;;;
 ;;; FRM Query Ops
@@ -136,7 +136,7 @@
 
   (declare select-objs!#_ ((DatabaseAdapter :d) (Persistable :p) => :d * Optional QueryOption -> List :p))
   (define (select-objs!#_ cnxn opt)
-    (r:ok-or-error (select-objs!_ cnxn opt)))
+    (r:ok-or-throw (select-objs!_ cnxn opt)))
 
   (declare select-obj!_ ((DatabaseAdapter :d) (Persistable :p) => :d * Optional QueryOption -> DbResult :p))
   (define (select-obj!_ cnxn opt?)
@@ -155,7 +155,7 @@
 
   (declare select-obj!#_ ((DatabaseAdapter :d) (Persistable :p) => :d * Optional QueryOption -> :p))
   (define (select-obj!#_ cnxn opt)
-    (r:ok-or-error (select-obj!_ cnxn opt)))
+    (r:ok-or-throw (select-obj!_ cnxn opt)))
 
   (declare delete-obj! ((DatabaseAdapter :d) (Persistable :p) => :d * :p -> DbResult Unit))
   (define (delete-obj! cnxn obj)
@@ -163,7 +163,7 @@
 
   (declare delete-obj!# ((DatabaseAdapter :d) (Persistable :p) => :d * :p -> Void))
   (define (delete-obj!# cnxn obj)
-    (r:ok-or-error (delete-obj! cnxn obj))
+    (r:ok-or-throw (delete-obj! cnxn obj))
     (values))
 
   (declare insert-obj! ((DatabaseAdapter :d) (Persistable :p) => :d * :p -> DbResult Unit))
@@ -172,7 +172,7 @@
 
   (declare insert-obj!# ((DatabaseAdapter :d) (Persistable :p) => :d * :p -> Void))
   (define (insert-obj!# cnxn obj)
-    (r:ok-or-error (insert-obj! cnxn obj))
+    (r:ok-or-throw (insert-obj! cnxn obj))
     (values))
 
   (declare insert-objs! ((DatabaseAdapter :d) (Persistable :p) => :d * List :p -> DbResult Unit))
@@ -184,7 +184,7 @@
 
   (declare insert-objs!# ((DatabaseAdapter :d) (Persistable :p) => :d * List :p -> Void))
   (define (insert-objs!# cnxn objs)
-    (r:ok-or-error (insert-objs! cnxn objs))
+    (r:ok-or-throw (insert-objs! cnxn objs))
     (values))
 
   (declare insert-obj-returning! ((DatabaseAdapter :d) (Persistable :p) (ParseSqlRow :r) => :d * :p -> DbResult :r))
@@ -194,7 +194,7 @@
 
   (declare insert-obj-returning!# ((DatabaseAdapter :d) (Persistable :p) (ParseSqlRow :r) => :d * :p -> :r))
   (define (insert-obj-returning!# cnxn obj)
-    (r:ok-or-error (insert-obj-returning! cnxn obj)))
+    (r:ok-or-throw (insert-obj-returning! cnxn obj)))
 
   (declare insert-objs-returning! ((DatabaseAdapter :d) (Persistable :p) (ParseSqlRow :r)
                                    => :d * List :p -> DbResult (List :r)))
@@ -208,7 +208,7 @@
   (declare insert-objs-returning!# ((DatabaseAdapter :d) (Persistable :p) (ParseSqlRow :r) =>
                                     :d * List :p -> List :r))
   (define (insert-objs-returning!# cnxn objs)
-    (r:ok-or-error (insert-objs-returning! cnxn objs)))
+    (r:ok-or-throw (insert-objs-returning! cnxn objs)))
 
   (declare update-obj!_ ((DatabaseAdapter :d) (Persistable :p) => :d * :p * Optional (List String) -> DbResult Unit))
   (define (update-obj!_ cnxn obj where-cols?)
@@ -220,7 +220,7 @@
 
   (declare update-obj!#_ ((DatabaseAdapter :d) (Persistable :p) => :d * :p * Optional (List String) -> Void))
   (define (update-obj!#_ cnxn obj where-cols?)
-    (r:ok-or-error (update-obj!_ cnxn obj where-cols?))
+    (r:ok-or-throw (update-obj!_ cnxn obj where-cols?))
     (values))
   )
 

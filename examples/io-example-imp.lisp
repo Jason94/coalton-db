@@ -3,8 +3,8 @@
   (:use
    #:coalton
    #:coalton-prelude
-   #:simple-io/io
-   #:simple-io/term
+   #:io/simple-io
+   #:io/term
    #:coalton-db/util
    #:coalton-db/core
    #:coalton-db/queries
@@ -92,13 +92,13 @@
 
   (declare get-tables! (DatabaseAdapter :d => :d -> DbResult (List Row)))
   (define (get-tables! cnxn)
-    (query-rows! cnxn (Select AllCols (From "users"))))
+    (query-sql-rows! cnxn (Select AllCols (From "users"))))
 
   (declare main (Void -> Void))
   (define (main)
     (let cnxn = (connect-sqlite! ":memory:"))
     (print "Creating user table...")
-    (execute-query! cnxn create-user-table)
+    (let _ = (execute-query! cnxn create-user-table))
     (insert-tables! cnxn)
     (let result = (get-tables! cnxn))
     (match result

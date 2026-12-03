@@ -56,7 +56,7 @@
   :author "Jason Walker"
   :license "MIT"
   :depends-on ("coalton-db"
-               "coalton-simple-io")
+               "coalton-io")
   :components ((:module "examples"
                 :components
                 ((:file "io-example-fp")

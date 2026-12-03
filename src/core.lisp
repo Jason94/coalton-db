@@ -135,21 +135,22 @@ a type that can be passed directly to a DB implementation as a bound value."
 ;;;
 
 (coalton-toplevel
-  (derive Eq)
-  (define-type DbError
+  (define-exception DbError
     (QueryConstructionError String)
     (QueryError String)
     (ResultParseError String))
 
-  (define-instance (Signalable DbError)
-    (define (error err)
-      (match err
-        ((QueryConstructionError str)
-         (error str))
-        ((QueryError str)
-         (error str))
-        ((ResultParseError str)
-         (error str)))))
+  (define-instance (Eq DbError)
+    (define (== left right)
+      (match (Tuple left right)
+        ((Tuple (QueryConstructionError left-message)
+                (QueryConstructionError right-message))
+         (== left-message right-message))
+        ((Tuple (QueryError left-message) (QueryError right-message))
+         (== left-message right-message))
+        ((Tuple (ResultParseError left-message) (ResultParseError right-message))
+         (== left-message right-message))
+        (_ False))))
 
   (define-type-alias DbResult (Result DbError)))
 
