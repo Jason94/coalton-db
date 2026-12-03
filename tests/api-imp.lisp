@@ -25,6 +25,28 @@
 ;; api code, we're going to connect to an in-memory SQLite database.
 
 ;;;
+;;; Database Exceptions
+;;;
+
+(define-test test-unsafe-query-throws-db-error ()
+  (let cnxn = (sq:connect-sqlite! ":memory:"))
+  (let query-error? =
+    (catch
+        (progn
+          (query-sql-rows!# cnxn "SELECT * FROM missing_table;")
+          False)
+      ((QueryError _) True)))
+  (let parse-error? =
+    (catch
+        (progn
+          (query-sql-row!# cnxn "SELECT 1 WHERE 0;")
+          False)
+      ((ResultParseError _) True)))
+  (sq:disconnect-sqlite! cnxn)
+  (is query-error?)
+  (is parse-error?))
+
+;;;
 ;;; Test Sql Queries
 ;;;
 
